@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FENNEC MED EXPORT — Négoce & Exportation Internationale | Algérie</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#091928',
+              900: '#0F273D',
+              800: '#163552',
+              700: '#1E3D59',
+            },
+            cream: {
+              50: '#FAF9F6',
+              100: '#F6F4EF',
+              200: '#EAE5DA',
+            },
+            sahara: {
+              500: '#C58B3A',
+              600: '#A97228',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Merriweather', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @media print {
+      body * { visibility: hidden; }
+      #rfq-receipt-modal, #rfq-receipt-modal * { visibility: visible; }
+      #rfq-receipt-modal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-cream-100 text-navy-900 font-sans antialiased selection:bg-sahara-500 selection:text-white">
+
+  <!-- Top Bar -->
+  <div class="bg-navy-950 text-cream-100 text-xs py-2 border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span data-i18n="top_location">Siège : Ben M'Hidi, Wilaya d'El Tarf (36) — Algérie</span>
+        </span>
+        <span class="hidden md:inline text-navy-700">|</span>
+        <a href="mailto:fennecmedexport36@gmail.com" class="hover:text-sahara-500 transition">fennecmedexport36@gmail.com</a>
+        <span class="hidden sm:inline text-navy-700">|</span>
+        <a href="https://wa.me/213770201286" target="_blank" rel="noopener" class="hover:text-sahara-500 transition font-medium">+213 770 20 12 86</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-cream-200/70 hidden sm:inline" data-i18n="lang_label">Langue :</span>
+        <button onclick="setLang('fr')" id="btn-fr" class="px-2 py-0.5 rounded font-semibold bg-sahara-500 text-white transition">FR</button>
+        <button onclick="setLang('en')" id="btn-en" class="px-2 py-0.5 rounded font-semibold text-cream-200 hover:bg-navy-800 transition">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- Fennec Med Export SVG Emblem -->
+        <svg class="w-12 h-12 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Fennec Med Export">
+          <circle cx="60" cy="60" r="56" fill="#F6F4EF" stroke="#0F273D" stroke-width="5"/>
+          <path d="M58 55 H96 V76 H58 Z" fill="#0F273D"/>
+          <path d="M62 59 H70 V65 H62 Z M73 59 H81 V65 H73 Z M84 59 H92 V65 H84 Z M62 68 H70 V74 H62 Z M73 68 H81 V74 H73 Z" fill="#F6F4EF"/>
+          <path d="M54 76 H108 L100 94 C90 105 74 112 58 112 L52 95 Z" fill="#0F273D"/>
+          <path d="M60 85 Q76 81 92 85 T104 84" stroke="#F6F4EF" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M35 45 L22 14 C21 11 25 10 28 13 L45 34 Z" fill="#0F273D"/>
+          <path d="M36 42 L27 21 L42 35 Z" fill="#F6F4EF"/>
+          <path d="M48 34 L63 14 C65 11 69 13 67 17 L57 44 Z" fill="#0F273D"/>
+          <path d="M49 36 L60 21 L54 41 Z" fill="#F6F4EF"/>
+          <path d="M34 44 C34 35 43 31 52 33 C59 35 63 41 62 48 C61 54 55 58 48 58 C44 58 41 56 39 54 L34 66 C32 76 34 88 37 97 L46 97 L46 102 L31 102 C28 90 27 74 30 58 C31 52 33 48 34 44 Z" fill="#0F273D"/>
+          <circle cx="48" cy="43" r="2.2" fill="#F6F4EF"/>
+          <circle cx="60" cy="47" r="2.2" fill="#F6F4EF"/>
+          <path d="M46 66 C53 66 58 73 57 83 C56 91 51 96 45 97 L43 85 C47 83 49 78 46 73 Z" fill="#0F273D"/>
+          <path d="M46 97 C58 95 69 96 74 102 C66 109 53 111 41 107 Z" fill="#0F273D"/>
+        </svg>
+        <div>
+          <span class="block font-serif font-black text-xl tracking-wide text-navy-900 leading-none">FENNEC</span>
+          <span class="block text-xs font-bold tracking-[0.22em] text-navy-700 mt-1">MED EXPORT</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-navy-800">
+        <a href="#poles" class="hover:text-sahara-600 transition" data-i18n="nav_poles">Filières Export</a>
+        <a href="#catalogue" class="hover:text-sahara-600 transition" data-i18n="nav_catalog">Catalogue B2B</a>
+        <a href="#logistique" class="hover:text-sahara-600 transition" data-i18n="nav_logistics">Corridors & Accords</a>
+        <a href="#rfq" class="px-4 py-2.5 rounded-lg bg-navy-900 text-white hover:bg-navy-800 transition font-semibold shadow-sm" data-i18n="nav_rfq">Demander un Devis (RFQ)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-navy-900 text-cream-50 overflow-hidden">
+    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#C58B3A_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800 border border-navy-700 text-sahara-500 text-xs font-semibold uppercase tracking-wider">
+          <span data-i18n="hero_badge">Partenaire Algérien d'Exportation Multi-Filières</span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-black leading-tight text-white" data-i18n="hero_title">
+          Connecter l'excellence industrielle et agricole algérienne aux marchés internationaux.
+        </h1>
+        <p class="text-cream-200/90 text-base sm:text-lg max-w-2xl leading-relaxed" data-i18n="hero_subtitle">
+          Basée à Ben M'Hidi (El Tarf), à proximité immédiate du Port d'Annaba et des axes transfrontaliers, FENNEC MED EXPORT structure vos approvisionnements B2B en agroalimentaire, produits pharmaceutiques et matériaux de construction.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#rfq" class="px-6 py-3.5 rounded-lg bg-sahara-500 hover:bg-sahara-600 text-white font-semibold transition shadow-lg" data-i18n="hero_cta_primary">
+            Lancer une demande de cotation
+          </a>
+          <a href="#catalogue" class="px-6 py-3.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white border border-navy-700 font-semibold transition" data-i18n="hero_cta_secondary">
+            Explorer le catalogue export
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="bg-navy-950/90 border border-navy-800 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+          <div class="flex items-center justify-between border-b border-navy-800 pb-4">
+            <span class="text-xs uppercase tracking-widest text-sahara-500 font-bold" data-i18n="hub_card_tag">Hub Stratégique Est-Algérien</span>
+            <span class="text-xs px-2.5 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">FOB • CIF • DAP • EXW</span>
+          </div>
+          <ul class="space-y-4 text-sm text-cream-100">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-sahara-500/20 text-sahara-500 flex items-center justify-center font-bold shrink-0">1</span>
+              <span data-i18n="hub_point_1"><strong>Façade Maritime Méditerranéenne :</strong> Expéditions conteneurisées et vrac via les ports d'Annaba, Skikda, Béjaïa et Alger.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-sahara-500/20 text-sahara-500 flex items-center justify-center font-bold shrink-0">2</span>
+              <span data-i18n="hub_point_2"><strong>Corridor Terrestre Direct :</strong> Proximité immédiate avec les postes frontaliers d'Oum Teboul / El Kala (Tunisie, Libye) et les axes vers la zone ZLECAF.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-sahara-500/20 text-sahara-500 flex items-center justify-center font-bold shrink-0">3</span>
+              <span data-i18n="hub_point_3"><strong>Sécurisation Documentaire & Bancaire :</strong> Certificats d'origine, EUR.1, analyses sanitaires/phytosanitaires, Crédit Documentaire (LC) et couverture CAGEX.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Strategic Pillars -->
+  <section id="poles" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <span class="text-xs font-bold uppercase tracking-widest text-sahara-600" data-i18n="poles_tag">Nos Domaines d'Expertise</span>
+      <h2 class="font-serif text-3xl font-bold text-navy-900 mt-2" data-i18n="poles_title">Trois filières d'exportation structurées</h2>
+      <p class="text-navy-700 mt-3" data-i18n="poles_desc">Une sélection rigoureuse de producteurs algériens certifiés pour garantir régularité des volumes, conformité réglementaire et compétitivité prix.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="bg-cream-50 border border-cream-200 rounded-2xl p-8 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-navy-900 text-sahara-500 flex items-center justify-center font-serif font-bold text-xl mb-6">01</div>
+        <h3 class="font-serif text-xl font-bold text-navy-900 mb-3" data-i18n="pole1_title">Agroalimentaire & Terroir</h3>
+        <p class="text-sm text-navy-700 leading-relaxed mb-4" data-i18n="pole1_desc">Dattes Deglet Nour (Tolga/Biskra), huile d'olive vierge extra, pâtes alimentaires, conserves, biscuits et boissons conditionnés selon les normes export.</p>
+        <div class="text-xs font-semibold text-navy-800 pt-4 border-t border-cream-200" data-i18n="pole1_cert">Normes : Phytosanitaire • HACCP • ISO 22000 • EUR.1</div>
+      </div>
+
+      <div class="bg-cream-50 border border-cream-200 rounded-2xl p-8 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-navy-900 text-sahara-500 flex items-center justify-center font-serif font-bold text-xl mb-6">02</div>
+        <h3 class="font-serif text-xl font-bold text-navy-900 mb-3" data-i18n="pole2_title">Pharmaceutique & Parapharma</h3>
+        <p class="text-sm text-navy-700 leading-relaxed mb-4" data-i18n="pole2_desc">Médicaments génériques, consommables médicaux à usage unique, compléments alimentaires et soins dermocosmétiques issus de laboratoires algériens.</p>
+        <div class="text-xs font-semibold text-navy-800 pt-4 border-t border-cream-200" data-i18n="pole2_cert">Normes : BPF / GMP • Dossiers AMM • Traçabilité lots</div>
+      </div>
+
+      <div class="bg-cream-50 border border-cream-200 rounded-2xl p-8 shadow-sm hover:shadow-md transition">
+        <div class="w-12 h-12 rounded-xl bg-navy-900 text-sahara-500 flex items-center justify-center font-serif font-bold text-xl mb-6">03</div>
+        <h3 class="font-serif text-xl font-bold text-navy-900 mb-3" data-i18n="pole3_title">Matériaux de Construction</h3>
+        <p class="text-sm text-navy-700 leading-relaxed mb-4" data-i18n="pole3_desc">Ciment gris et blanc, clinker, plâtre de construction, céramique, briques et produits sidérurgiques pour les chantiers d'Afrique et de Méditerranée.</p>
+        <div class="text-xs font-semibold text-navy-800 pt-4 border-t border-cream-200" data-i18n="pole3_cert">Normes : CE / ISO • Vrac, Big-Bags ou Conteneurs FCL</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive B2B Catalog -->
+  <section id="catalogue" class="py-20 bg-cream-50 border-y border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-sahara-600" data-i18n="cat_tag">Offre Export B2B</span>
+          <h2 class="font-serif text-3xl font-bold text-navy-900 mt-2" data-i18n="cat_title">Catalogue Produits & Fiches Techniques</h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" id="catalog-filters">
+          <button onclick="filterCatalog('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-navy-900 text-white transition" data-i18n="filter_all">Tous les produits</button>
+          <button onclick="filterCatalog('agro')" data-filter="agro" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-cream-100 text-navy-800 hover:bg-cream-200 transition" data-i18n="filter_agro">Agroalimentaire</button>
+          <button onclick="filterCatalog('pharma')" data-filter="pharma" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-cream-100 text-navy-800 hover:bg-cream-200 transition" data-i18n="filter_pharma">Pharmaceutique</button>
+          <button onclick="filterCatalog('btp')" data-filter="btp" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-cream-100 text-navy-800 hover:bg-cream-200 transition" data-i18n="filter_btp">Construction</button>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Trade Agreements & Corridors -->
+  <section id="logistique" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-navy-900 rounded-3xl p-8 sm:p-12 text-white grid lg:grid-cols-3 gap-8 items-center">
+      <div class="lg:col-span-1 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-sahara-500" data-i18n="trade_tag">Avantages Tarifaires</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold" data-i18n="trade_title">Accès préférentiel aux marchés régionaux et mondiaux</h2>
+        <p class="text-sm text-cream-200/80 leading-relaxed" data-i18n="trade_desc">Nous préparons l'ensemble des certificats d'origine permettant à nos acheteurs de bénéficier des exonérations douanières prévues par les accords ratifiés par l'Algérie.</p>
+      </div>
+      <div class="lg:col-span-2 grid sm:grid-cols-3 gap-4">
+        <div class="bg-navy-800/80 border border-navy-700 rounded-2xl p-5">
+          <div class="text-sahara-500 font-bold text-sm mb-1">UE — EUR.1</div>
+          <div class="font-semibold text-base mb-2" data-i18n="zone_eu_title">Union Européenne</div>
+          <p class="text-xs text-cream-200/80" data-i18n="zone_eu_desc">Exonération ou réduction des droits de douane via le certificat EUR.1 et transit maritime rapide vers Marseille, Gênes et Valence.</p>
+        </div>
+        <div class="bg-navy-800/80 border border-navy-700 rounded-2xl p-5">
+          <div class="text-sahara-500 font-bold text-sm mb-1">AFRIQUE — ZLECAF</div>
+          <div class="font-semibold text-base mb-2" data-i18n="zone_af_title">Marché Continental Africain</div>
+          <p class="text-xs text-cream-200/80" data-i18n="zone_af_desc">Démantèlement tarifaire progressif et corridors logistiques vers la Tunisie, la Libye, la Mauritanie, le Sénégal et l'Afrique de l'Ouest.</p>
+        </div>
+        <div class="bg-navy-800/80 border border-navy-700 rounded-2xl p-5">
+          <div class="text-sahara-500 font-bold text-sm mb-1">MENA — GZALE</div>
+          <div class="font-semibold text-base mb-2" data-i18n="zone_ar_title">Pays Arabes & Golfe</div>
+          <p class="text-xs text-cream-200/80" data-i18n="zone_ar_desc">Franchise de droits de douane dans le cadre de la Grande Zone Arabe de Libre-Échange pour les produits d'origine algérienne.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RFQ Quote Generator -->
+  <section id="rfq" class="py-20 bg-cream-50 border-t border-cream-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-sahara-600" data-i18n="rfq_tag">Cotation Internationale</span>
+        <h2 class="font-serif text-3xl font-bold text-navy-900 mt-2" data-i18n="rfq_title">Demande de Devis Export (RFQ)</h2>
+        <p class="text-navy-700 mt-2 text-sm" data-i18n="rfq_desc">Sélectionnez vos produits, précisez votre Incoterm et votre port de destination pour générer instantanément un bon de demande transmissible par WhatsApp ou e-mail.</p>
+      </div>
+
+      <form id="rfq-form" onsubmit="handleRFQSubmit(event)" class="bg-white border border-cream-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-6">
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy-800 mb-2" data-i18n="form_company">Société Importatrice *</label>
+            <input type="text" id="company" required placeholder="Ex: Mediterranean Foods SAS" class="w-full px-4 py-3 rounded-lg border border-cream-200 bg-cream-50 focus:outline-none focus:border-navy-900 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy-800 mb-2" data-i18n="form_contact">Nom & Fonction *</label>
+            <input type="text" id="contact" required placeholder="Ex: Karima Mansouri — Acheteuse" class="w-full px-4 py-3 rounded-lg border border-cream-200 bg-cream-50 focus:outline-none focus:border-navy-900 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy-800 mb-2" data-i18n="form_email">Email Professionnel *</label>
+            <input type="email" id="email" required placeholder="import@company.com" class="w-full px-4 py-3 rounded-lg border border-cream-200 bg-cream-50 focus:outline-none focus:border-navy-900 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy-800 mb-2" data-i18n="form_phone">Téléphone / WhatsApp *</label>
+            <input type="tel" id="phone" required placeholder="+33 6 00 00 00 00" class="w-full px-4 py-3 rounded-lg border border-cream-200 bg-cream-50 focus:outline-none focus:border-navy-900 text-sm">
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-6">
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy-800 mb-2" data-i18n="form_incoterm">Incoterm Souhaité</label>
+            <select id="incoterm" class="w-full px-4 py-3 rounded-lg border border-cream-200 bg-cream-50 focus:outline-none focus:border-navy-900 text-sm font-medium">
+              <option value="FOB Annaba / Alger">FOB (Port Algérien)</option>
+              <option value="CIF Port Destination">CIF (Coût, Assurance, Fret)</option>
+              <option value="CFR Port Destination">CFR (Coût et Fret)</option>
+              <option value="DAP Frontière / Entrepôt">DAP (Voie Terrestre)</option>
+              <option value="EXW Ben M'Hidi / Usine">EXW (Départ Usine)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy-800 mb-2" data-i18n="form_destination">Pays & Port / Ville cible *</label>
+            <input type="text" id="destination" required placeholder="Ex: France — Port de Marseille" class="w-full px-4 py-3 rounded-lg border border-cream-200 bg-cream-50 focus:outline-none focus:border-navy-900 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy-800 mb-2" data-i18n="form_volume">Volume Estimé</label>
+            <input type="text" id="volume" placeholder="Ex: 1 conteneur 20' / 25 Tonnes" class="w-full px-4 py-3 rounded-lg border border-cream-200 bg-cream-50 focus:outline-none focus:border-navy-900 text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase text-navy-800 mb-2" data-i18n="form_products">Produits sélectionnés & spécifications *</label>
+          <textarea id="products-list" rows="4" required placeholder="Indiquez les produits souhaités, conditionnements et normes requises..." class="w-full px-4 py-3 rounded-lg border border-cream-200 bg-cream-50 focus:outline-none focus:border-navy-900 text-sm"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm uppercase tracking-wider transition shadow-md" data-i18n="form_submit">
+          Générer la demande de cotation officielle
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-cream-200 pt-16 pb-10 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-12 border-b border-navy-800">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-cream-100 flex items-center justify-center font-serif font-black text-navy-900">FM</div>
+          <div>
+            <span class="block font-serif font-black text-lg text-white leading-none">FENNEC</span>
+            <span class="block text-[11px] font-bold tracking-[0.22em] text-sahara-500 mt-1">MED EXPORT</span>
+          </div>
+        </div>
+        <p class="text-sm text-cream-200/75 leading-relaxed" data-i18n="footer_about">
+          Société algérienne de négoce international et d'exportation hors hydrocarbures. Agroalimentaire, pharmaceutique et matériaux de construction.
+        </p>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <h4 class="font-bold text-white uppercase tracking-wider text-xs" data-i18n="footer_contact_title">Coordonnées Officielles</h4>
+        <p><strong class="text-white" data-i18n="footer_addr_label">Adresse :</strong> Ben M'Hidi, Wilaya d'El Tarf (36), Algérie</p>
